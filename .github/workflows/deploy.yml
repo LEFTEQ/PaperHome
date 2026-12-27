@@ -33,7 +33,9 @@ jobs:
 
             echo "=== Restarting services ==="
             export IMAGE_TAG=${{ inputs.image_tag }}
-            docker compose up -d --no-build api web
+            # Never without --no-deps: api depends on postgres, whose data lives in
+            # its container until webulinka-infra moves it onto its volume.
+            docker compose up -d --no-deps --no-build api web
 
             echo "=== Waiting for services ==="
             sleep 10
